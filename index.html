@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Padel PK: find padel courts across Pakistan</title>
 <meta name="description" content="Every padel court in Pakistan, in one free app. Find a court near you, get directions in one tap, save favourites and log where you have played.">
-<meta name="theme-color" content="#091737">
+<meta name="theme-color" content="#101114">
 <link rel="canonical" href="https://padelpk.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
@@ -20,10 +20,10 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
 @font-face{font-family:"Plus Jakarta Sans";src:url("PlusJakartaSans-Variable.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
-:root{--brand-navy:#0c1b44;--brand-navy-deep:#091737;--brand-navy-tile:#1d3a80;--brand-royal:#16338a;--brand-blue:#4a7be0;--brand-lime:#c8f169;
---bg:#f5f7fc;--surface:#fff;--surface-raised:#fff;--surface-sunken:#eaeff8;--border:#e1e7f3;--border-strong:#7c8aab;--ink:#0c1b44;--ink-muted:#4f5d7d;--ink-subtle:#5b6888;
---link:#16338a;--primary:#0c1b44;--primary-hover:#13265c;--on-primary:#fff;--accent:#c8f169;--on-accent:#0c1b44;--focus-ring:#16338a;--success:#0b7a55;--success-bg:#e3f5ec;
---shadow-sm:0 1px 2px rgba(12,27,68,.06),0 4px 12px -6px rgba(12,27,68,.14);--shadow-md:0 1px 2px rgba(12,27,68,.05),0 12px 32px -12px rgba(12,27,68,.18);--shadow-lg:0 1px 2px rgba(12,27,68,.05),0 24px 56px -16px rgba(12,27,68,.32);--shadow-glow:0 10px 30px -10px rgba(200,241,105,.7);
+:root{--brand-navy:#15161a;--brand-navy-deep:#101114;--brand-navy-tile:#25262b;--brand-royal:#4b6600;--brand-blue:#d6ff4f;--brand-lime:#d6ff4f;
+--bg:#f1f2ec;--surface:#fff;--surface-raised:#fff;--surface-sunken:#e8eae0;--border:#e2e4da;--border-strong:#85887c;--ink:#1e1f23;--ink-muted:#565960;--ink-subtle:#666970;
+--link:#4b6600;--primary:#1e1f23;--primary-hover:#2e2f35;--on-primary:#fff;--accent:#d6ff4f;--on-accent:#15161a;--focus-ring:#1e1f23;--success:#0b7a55;--success-bg:#e3f5ec;
+--shadow-sm:0 1px 2px rgba(21,22,26,.06),0 4px 12px -6px rgba(21,22,26,.14);--shadow-md:0 1px 2px rgba(21,22,26,.05),0 12px 32px -12px rgba(21,22,26,.18);--shadow-lg:0 1px 2px rgba(21,22,26,.05),0 24px 56px -16px rgba(21,22,26,.32);--shadow-glow:0 10px 30px -10px rgba(214,255,79,.55);
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--space-20:80px;--space-24:96px;
 --radius-sm:10px;--radius-md:14px;--radius-lg:20px;--radius-xl:28px;--radius-pill:999px;--header-h:72px;--tap:44px;--ease:cubic-bezier(.2,.7,.2,1);
 --font-sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -62,11 +62,11 @@ p{margin:0}
 .btn-outline-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}.btn-outline-dark:hover{background:rgba(255,255,255,.08);border-color:#fff}
 /* header */
 .site{position:fixed;top:12px;left:0;right:0;z-index:30}
-.pk-nav{position:relative;display:flex;align-items:center;justify-content:space-between;height:var(--header-h);padding:0 var(--space-6);background:rgba(9,23,55,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,.08)}
+.pk-nav{position:relative;display:flex;align-items:center;justify-content:space-between;height:var(--header-h);padding:0 var(--space-6);background:rgba(16,17,20,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,.08)}
 .brand{display:inline-flex;align-items:center;min-height:var(--tap)}
 .brand svg{height:30px;width:auto;display:block}
 .links{display:flex;align-items:center;gap:6px}
-.links a{color:#cdd7f2;text-decoration:none;padding:10px 14px;border-radius:var(--radius-pill);font:600 15px/20px var(--font-sans);transition:color .2s,background-color .2s}
+.links a{color:#d4d6dc;text-decoration:none;padding:10px 14px;border-radius:var(--radius-pill);font:600 15px/20px var(--font-sans);transition:color .2s,background-color .2s}
 .links a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .links a.cta{background:var(--brand-lime);color:var(--brand-navy);font-weight:700;margin-left:8px}
 .links a.cta:hover{filter:brightness(1.04);background:var(--brand-lime)}
@@ -74,30 +74,30 @@ p{margin:0}
 /* hero */
 .hero{position:relative;background:var(--brand-navy-deep);color:#fff;overflow:hidden;padding:calc(var(--header-h) + 88px) 0 var(--space-24)}
 .hero .glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
-.glow.a{width:520px;height:520px;right:-80px;top:-60px;background:radial-gradient(circle,rgba(22,51,138,.95),rgba(22,51,138,0) 70%);animation:drift 22s ease-in-out infinite alternate}
-.glow.b{width:420px;height:420px;right:220px;bottom:-120px;background:radial-gradient(circle,rgba(74,123,224,.45),rgba(74,123,224,0) 70%);animation:drift 28s ease-in-out infinite alternate-reverse}
+.glow.a{width:520px;height:520px;right:-80px;top:-60px;background:radial-gradient(circle,rgba(75,102,0,.6),rgba(75,102,0,0) 70%);animation:drift 22s ease-in-out infinite alternate}
+.glow.b{width:420px;height:420px;right:220px;bottom:-120px;background:radial-gradient(circle,rgba(214,255,79,.16),rgba(214,255,79,0) 70%);animation:drift 28s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:translate(-40px,30px) scale(1.08)}}
 .court-lines{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:600px;max-width:none;pointer-events:none;z-index:0}
 .phone,.float,.caption{position:relative;z-index:1}.float{position:absolute}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:var(--space-12);align-items:center}
 .hero h1{font-size:64px;line-height:68px;font-weight:800;letter-spacing:-.03em;margin-bottom:var(--space-5)}
 .hero h1 em{font-style:normal;color:var(--brand-lime)}
-.hero .lead{color:#b8c5e8;margin-bottom:var(--space-8)}
+.hero .lead{color:#b4b7be;margin-bottom:var(--space-8)}
 .cta-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
-.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:var(--space-8) 0 0;padding:0;list-style:none;color:#a9b8e0;font:600 13px/20px var(--font-sans)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:var(--space-8) 0 0;padding:0;list-style:none;color:#a9acb3;font:600 13px/20px var(--font-sans)}
 .meta li{display:inline-flex;align-items:center;gap:8px}
 .meta .ico{width:16px;height:16px;color:var(--brand-lime)}
 /* phone illustration */
 .phone-wrap{position:relative;display:grid;justify-items:center;gap:var(--space-3)}
-.phone{position:relative;width:316px;height:652px;border-radius:56px;padding:5px;background:linear-gradient(145deg,#6b7284 0%,#2a2f3b 18%,#14171f 50%,#2a2f3b 82%,#7b8294 100%);box-shadow:0 40px 80px -24px rgba(0,0,0,.65),0 18px 36px -18px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.18);color:var(--ink)}
-.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#3a4050,#1a1d26)}
-.phone::before{left:-3px;top:128px;height:58px;box-shadow:0 78px 0 #20242e}
+.phone{position:relative;width:316px;height:652px;border-radius:56px;padding:5px;background:linear-gradient(145deg,#6e7077 0%,#2a2b30 18%,#141519 50%,#2a2b30 82%,#7e8087 100%);box-shadow:0 40px 80px -24px rgba(0,0,0,.65),0 18px 36px -18px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.18);color:var(--ink)}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#3a3b41,#1a1b20)}
+.phone::before{left:-3px;top:128px;height:58px;box-shadow:0 78px 0 #202126}
 .phone::after{right:-3px;top:176px;height:88px}
 .bezel{position:relative;width:100%;height:100%;border-radius:51px;background:#000;padding:6px;overflow:hidden}
 .screen{position:relative;width:100%;height:100%;border-radius:45px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
 .screen::after{content:"";position:absolute;inset:0;border-radius:45px;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 28%);pointer-events:none;z-index:5}
 .island{position:absolute;left:50%;top:10px;width:90px;height:26px;margin-left:-45px;border-radius:16px;background:#000;z-index:4}
-.island::after{content:"";position:absolute;right:12px;top:9px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3550,#05070d 70%)}
+.island::after{content:"";position:absolute;right:12px;top:9px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#25262b,#000 70%)}
 .status{display:flex;align-items:center;justify-content:space-between;padding:0 22px;height:48px;font:700 14px/18px var(--font-sans);color:var(--ink);flex:none}
 .status .sx{display:flex;gap:6px;align-items:center;height:18px}.status .sx svg{height:12px;width:auto;display:block}
 .status svg{height:12px;width:auto;fill:var(--ink)}
@@ -113,7 +113,7 @@ p{margin:0}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--ink)}
 .chip .ico{width:13px;height:13px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:12px}
-.card .photo{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b1636}
+.card .photo{position:relative;aspect-ratio:16/10;overflow:hidden;background:#101114}
 .card .photo svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:var(--radius-pill);font:700 11.5px/16px var(--font-sans);background:var(--surface-sunken);color:var(--ink)}
 .badge.ok{background:var(--success-bg);color:var(--success)}
@@ -138,14 +138,14 @@ p{margin:0}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:var(--space-12);align-items:center}
 .hero h1{font-size:64px;line-height:68px;font-weight:800;letter-spacing:-.03em;margin-bottom:var(--space-5)}
 .hero h1 em{font-style:normal;color:var(--brand-lime)}
-.hero .lead{color:#b8c5e8;margin-bottom:var(--space-8)}
+.hero .lead{color:#b4b7be;margin-bottom:var(--space-8)}
 .cta-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
-.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:var(--space-8) 0 0;padding:0;list-style:none;color:#a9b8e0;font:600 13px/20px var(--font-sans)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:var(--space-8) 0 0;padding:0;list-style:none;color:#a9acb3;font:600 13px/20px var(--font-sans)}
 .meta li{display:inline-flex;align-items:center;gap:8px}
 .meta .ico{width:16px;height:16px;color:var(--brand-lime)}
 /* phone illustration */
 
-.notch{position:absolute;left:50%;top:8px;width:88px;height:24px;margin-left:-44px;border-radius:14px;background:#0b1636;z-index:2}
+.notch{position:absolute;left:50%;top:8px;width:88px;height:24px;margin-left:-44px;border-radius:14px;background:#101114;z-index:2}
 .screen{height:100%}
 .s-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .s-city{display:inline-flex;align-items:center;gap:6px;font:800 19px/24px var(--font-sans);letter-spacing:-.01em}
@@ -172,7 +172,7 @@ p{margin:0}
 .card .mrow{display:flex;gap:14px;align-items:center;margin-top:6px;font:600 12px/16px var(--font-sans);font-variant-numeric:tabular-nums}
 .card .mrow span{display:inline-flex;align-items:center;gap:5px}
 .card .mrow .ico{width:14px;height:14px;color:var(--ink-muted)}
-.caption{color:#a9b8e0;font:500 12px/16px var(--font-sans);text-align:center}
+.caption{color:#a9acb3;font:500 12px/16px var(--font-sans);text-align:center}
 .float{position:absolute;z-index:3;box-shadow:var(--shadow-lg)}
 .float.f1{right:-44px;top:74px}
 .float.f2{left:-40px;bottom:120px}
@@ -194,21 +194,21 @@ p{margin:0}
 .feat p{color:var(--ink-muted);font-size:14.5px;line-height:23px}
 /* dark band */
 .dark{background:var(--brand-navy);color:#fff}
-.dark .lead{color:#b8c5e8}
+.dark .lead{color:#b4b7be}
 .vision{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:center}
 .road{display:grid;gap:var(--space-3);margin:0;padding:0;list-style:none}
-.road li{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:#13265c;border:1px solid #243670}
+.road li{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:#25262b;border:1px solid #34353b}
 .road li .badge{flex:none;min-width:78px;justify-content:center}
-.road li .badge.plan{background:#0c1b44;color:#cdd7f2;border:1px solid #6579b0}
+.road li .badge.plan{background:#15161a;color:#d4d6dc;border:1px solid #74777f}
 .road li strong{display:block;font:700 16px/22px var(--font-sans)}
-.road li span.t{color:#a9b8e0;font-size:14px;line-height:20px}
-.mcard{margin-top:var(--space-8);max-width:420px;background:#13265c;border:1px solid #243670;border-radius:var(--radius-lg);padding:var(--space-5);display:grid;gap:6px}
-.mcard .plan2{justify-self:start;background:#0c1b44;color:#cdd7f2;border:1px solid #6579b0;margin-bottom:6px}
-.mcard .mt{font:700 16px/22px var(--font-sans)}.mcard .ml{color:#a9b8e0;font-size:14px}
+.road li span.t{color:#a9acb3;font-size:14px;line-height:20px}
+.mcard{margin-top:var(--space-8);max-width:420px;background:#25262b;border:1px solid #34353b;border-radius:var(--radius-lg);padding:var(--space-5);display:grid;gap:6px}
+.mcard .plan2{justify-self:start;background:#15161a;color:#d4d6dc;border:1px solid #74777f;margin-bottom:6px}
+.mcard .mt{font:700 16px/22px var(--font-sans)}.mcard .ml{color:#a9acb3;font-size:14px}
 .av{display:flex;gap:10px;margin:10px 0}
 .av span{width:44px;height:44px;border-radius:50%;background:var(--brand-navy-tile);display:grid;place-items:center;font:800 15px/1 var(--font-sans)}
-.av span.open{background:transparent;border:1.5px dashed #6579b0;color:var(--brand-lime);font-size:22px}
-.mf{display:flex;justify-content:space-between;border-top:1px solid #243670;padding-top:10px;color:#cdd7f2;font-size:14px;font-weight:600}
+.av span.open{background:transparent;border:1.5px dashed #74777f;color:var(--brand-lime);font-size:22px}
+.mf{display:flex;justify-content:space-between;border-top:1px solid #34353b;padding-top:10px;color:#d4d6dc;font-size:14px;font-weight:600}
 /* clubs */
 .clubs{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:center}
 .clubs ul{margin:0 0 var(--space-8);padding:0;list-style:none;display:grid;gap:var(--space-4)}
@@ -237,15 +237,15 @@ details .ans{padding:0 0 var(--space-5);color:var(--ink-muted);max-width:640px;f
 .band-lime h2{font-size:44px;line-height:48px;letter-spacing:-.025em;max-width:720px}
 .band-lime p{margin-top:var(--space-3);font-size:17px;line-height:28px;max-width:560px}
 /* footer */
-footer{background:var(--brand-navy-deep);color:#cdd7f2;padding:var(--space-16) 0 var(--space-10)}
+footer{background:var(--brand-navy-deep);color:#d4d6dc;padding:var(--space-16) 0 var(--space-10)}
 .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--space-10);margin-bottom:var(--space-12)}
 footer .brand svg{height:30px}
-footer p{color:#a9b8e0;max-width:340px;margin-top:var(--space-4)}
+footer p{color:#a9acb3;max-width:340px;margin-top:var(--space-4)}
 footer h4{margin:0 0 var(--space-3);font:800 12px/16px var(--font-sans);letter-spacing:.14em;text-transform:uppercase;color:#fff}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-footer a{display:inline-flex;align-items:center;min-height:var(--tap);color:#cdd7f2;text-decoration:none;font-weight:600}
+footer a{display:inline-flex;align-items:center;min-height:var(--tap);color:#d4d6dc;text-decoration:none;font-weight:600}
 footer a:hover{color:#fff;text-decoration:underline}
-.legal{border-top:1px solid #243670;padding-top:var(--space-6);font-size:13px;line-height:20px;color:#a9b8e0;display:grid;gap:var(--space-2)}
+.legal{border-top:1px solid #34353b;padding-top:var(--space-6);font-size:13px;line-height:20px;color:#a9acb3;display:grid;gap:var(--space-2)}
 /* motion */
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
@@ -268,7 +268,7 @@ footer a:hover{color:#fff;text-decoration:underline}
  .pk-nav{height:64px;padding:0 var(--space-4)}
  .brand svg{height:26px}
  .menu-btn{display:grid}
- .links{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;align-items:stretch;gap:4px;padding:var(--space-3);background:rgba(9,23,55,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg)}
+ .links{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;align-items:stretch;gap:4px;padding:var(--space-3);background:rgba(16,17,20,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg)}
  .links.open{display:flex}
  .links a{padding:13px 16px;min-height:var(--tap)}
  .links a.cta{margin:6px 0 0;text-align:center;justify-content:center}
@@ -309,7 +309,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 <header class="site">
  <div class="container">
   <nav class="pk-nav" aria-label="Main">
-   <a class="brand" href="#top" aria-label="Padel PK, home"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 -931.25 5578.05 1117.5"  role="img" aria-label="PadelPK logo"><g transform="translate(0,-931.25) scale(7.45) translate(-9,-32)"><mask id="knn" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"></rect><circle cx="158" cy="70" r="42" fill="#000"></circle></mask><path d="M22,168 C22,80 80,30 134,58" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" mask="url(#knn)"></path><circle cx="158" cy="70" r="34" fill="#C8F169"></circle></g><g transform="translate(1706.05,0)"><path fill="#FFFFFF" d="M66 0V-745H352Q429 -745 488.5 -718Q548 -691 582 -638Q616 -585 616 -507Q616 -431 581.5 -378Q547 -325 487.5 -297.5Q428 -270 352 -270H221V0ZM221 -405H353Q386 -405 410 -418Q434 -431 447.5 -454Q461 -477 461 -507Q461 -538 447.5 -561Q434 -584 410 -597Q386 -610 353 -610H221ZM808 12Q749 12 706 -7Q663 -26 640 -61.5Q617 -97 617 -146Q617 -192 638 -227.5Q659 -263 702.5 -287Q746 -311 811 -321L962 -345V-360Q962 -391 937.5 -412Q913 -433 871 -433Q831 -433 800.5 -411Q770 -389 756 -353L636 -410Q652 -456 687 -489Q722 -522 771 -540Q820 -558 878 -558Q947 -558 1000 -533Q1053 -508 1082.5 -463.5Q1112 -419 1112 -360V0H972V-52Q963 -42 953 -35Q924 -11 888 0.5Q852 12 808 12ZM962 -235 838 -213Q806 -207 789 -192.5Q772 -178 772 -151Q772 -126 791 -112Q810 -98 838 -98Q875 -98 903 -114Q931 -130 946.5 -157.5Q962 -185 962 -218ZM1444 12Q1364 12 1301 -26Q1238 -64 1201.5 -129Q1165 -194 1165 -273Q1165 -353 1202 -417.5Q1239 -482 1302 -520Q1365 -558 1443 -558Q1503 -558 1550 -536Q1579 -521 1600 -500V-757H1750V0H1610V-52Q1585 -24 1548 -9Q1500 12 1444 12ZM1462 -123Q1503 -123 1534 -142Q1565 -161 1582.5 -195Q1600 -229 1600 -273Q1600 -317 1582.5 -351Q1565 -385 1534 -404Q1503 -423 1462 -423Q1421 -423 1388.5 -403.5Q1356 -384 1338 -350.5Q1320 -317 1320 -273Q1320 -229 1338 -195Q1356 -161 1388.5 -142Q1421 -123 1462 -123ZM2088 12Q2001 12 1937 -26.5Q1873 -65 1838 -130Q1803 -195 1803 -274Q1803 -356 1839.5 -420Q1876 -484 1938 -521Q2000 -558 2078 -558Q2143 -558 2193 -537.5Q2243 -517 2277.5 -480Q2312 -443 2330 -394.5Q2348 -346 2348 -289Q2348 -273 2346.5 -257.5Q2345 -242 2341 -231H1959Q1961 -210 1969 -192Q1984 -157 2015 -137.5Q2046 -118 2090 -118Q2130 -118 2158.5 -134Q2187 -150 2203 -178L2323 -121Q2307 -81 2272.5 -51Q2238 -21 2191 -4.5Q2144 12 2088 12ZM1962 -341H2189Q2188 -354 2184 -366Q2173 -399 2145.5 -418.5Q2118 -438 2078 -438Q2039 -438 2011 -419Q1983 -400 1969 -363Q1965 -353 1962 -341ZM2401 0V-757H2551V0Z"></path><path fill="#C8F169" d="M2637 0V-745H2923Q3000 -745 3059.5 -718Q3119 -691 3153 -638Q3187 -585 3187 -507Q3187 -431 3152.5 -378Q3118 -325 3058.5 -297.5Q2999 -270 2923 -270H2792V0ZM2792 -405H2924Q2957 -405 2981 -418Q3005 -431 3018.5 -454Q3032 -477 3032 -507Q3032 -538 3018.5 -561Q3005 -584 2981 -597Q2957 -610 2924 -610H2792ZM3251 0V-745H3406V-439L3661 -745H3855L3603 -441L3861 0H3680L3498 -315L3406 -204V0Z"></path></g></svg></a>
+   <a class="brand" href="#top" aria-label="Padel PK, home"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 -931.25 5578.05 1117.5"  role="img" aria-label="PadelPK logo"><g transform="translate(0,-931.25) scale(7.45) translate(-9,-32)"><mask id="knn" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"></rect><circle cx="158" cy="70" r="42" fill="#000"></circle></mask><path d="M22,168 C22,80 80,30 134,58" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" mask="url(#knn)"></path><circle cx="158" cy="70" r="34" fill="#d6ff4f"></circle></g><g transform="translate(1706.05,0)"><path fill="#FFFFFF" d="M66 0V-745H352Q429 -745 488.5 -718Q548 -691 582 -638Q616 -585 616 -507Q616 -431 581.5 -378Q547 -325 487.5 -297.5Q428 -270 352 -270H221V0ZM221 -405H353Q386 -405 410 -418Q434 -431 447.5 -454Q461 -477 461 -507Q461 -538 447.5 -561Q434 -584 410 -597Q386 -610 353 -610H221ZM808 12Q749 12 706 -7Q663 -26 640 -61.5Q617 -97 617 -146Q617 -192 638 -227.5Q659 -263 702.5 -287Q746 -311 811 -321L962 -345V-360Q962 -391 937.5 -412Q913 -433 871 -433Q831 -433 800.5 -411Q770 -389 756 -353L636 -410Q652 -456 687 -489Q722 -522 771 -540Q820 -558 878 -558Q947 -558 1000 -533Q1053 -508 1082.5 -463.5Q1112 -419 1112 -360V0H972V-52Q963 -42 953 -35Q924 -11 888 0.5Q852 12 808 12ZM962 -235 838 -213Q806 -207 789 -192.5Q772 -178 772 -151Q772 -126 791 -112Q810 -98 838 -98Q875 -98 903 -114Q931 -130 946.5 -157.5Q962 -185 962 -218ZM1444 12Q1364 12 1301 -26Q1238 -64 1201.5 -129Q1165 -194 1165 -273Q1165 -353 1202 -417.5Q1239 -482 1302 -520Q1365 -558 1443 -558Q1503 -558 1550 -536Q1579 -521 1600 -500V-757H1750V0H1610V-52Q1585 -24 1548 -9Q1500 12 1444 12ZM1462 -123Q1503 -123 1534 -142Q1565 -161 1582.5 -195Q1600 -229 1600 -273Q1600 -317 1582.5 -351Q1565 -385 1534 -404Q1503 -423 1462 -423Q1421 -423 1388.5 -403.5Q1356 -384 1338 -350.5Q1320 -317 1320 -273Q1320 -229 1338 -195Q1356 -161 1388.5 -142Q1421 -123 1462 -123ZM2088 12Q2001 12 1937 -26.5Q1873 -65 1838 -130Q1803 -195 1803 -274Q1803 -356 1839.5 -420Q1876 -484 1938 -521Q2000 -558 2078 -558Q2143 -558 2193 -537.5Q2243 -517 2277.5 -480Q2312 -443 2330 -394.5Q2348 -346 2348 -289Q2348 -273 2346.5 -257.5Q2345 -242 2341 -231H1959Q1961 -210 1969 -192Q1984 -157 2015 -137.5Q2046 -118 2090 -118Q2130 -118 2158.5 -134Q2187 -150 2203 -178L2323 -121Q2307 -81 2272.5 -51Q2238 -21 2191 -4.5Q2144 12 2088 12ZM1962 -341H2189Q2188 -354 2184 -366Q2173 -399 2145.5 -418.5Q2118 -438 2078 -438Q2039 -438 2011 -419Q1983 -400 1969 -363Q1965 -353 1962 -341ZM2401 0V-757H2551V0Z"></path><path fill="#d6ff4f" d="M2637 0V-745H2923Q3000 -745 3059.5 -718Q3119 -691 3153 -638Q3187 -585 3187 -507Q3187 -431 3152.5 -378Q3118 -325 3058.5 -297.5Q2999 -270 2923 -270H2792V0ZM2792 -405H2924Q2957 -405 2981 -418Q3005 -431 3018.5 -454Q3032 -477 3032 -507Q3032 -538 3018.5 -561Q3005 -584 2981 -597Q2957 -610 2924 -610H2792ZM3251 0V-745H3406V-439L3661 -745H3855L3603 -441L3861 0H3680L3498 -315L3406 -204V0Z"></path></g></svg></a>
    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
    <div class="links" id="links">
     <a href="#how">How it works</a>
@@ -346,40 +346,40 @@ footer a:hover{color:#fff;text-decoration:underline}
       <div class="s-search"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>Search courts or areas</div>
       <div class="s-chips"><span class="chip" aria-pressed="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-nav"/></svg>Near me</span><span class="chip">A to Z</span><span class="chip">Indoor</span></div>
       <div class="card"><div class="photo"><svg class="scene" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-<linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1330"/><stop offset="1" stop-color="#1a2d63"/></linearGradient>
-<linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a63d6"/><stop offset="1" stop-color="#16338a"/></linearGradient>
+<linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101114"/><stop offset="1" stop-color="#25262b"/></linearGradient>
+<linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4a8f"/><stop offset="1" stop-color="#0f2d5e"/></linearGradient>
 <radialGradient id="la" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
-<linearGradient id="ga" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".28"/><stop offset="1" stop-color="#cfe0ff" stop-opacity=".06"/></linearGradient></defs>
+<linearGradient id="ga" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4d6dc" stop-opacity=".28"/><stop offset="1" stop-color="#d4d6dc" stop-opacity=".06"/></linearGradient></defs>
 <rect width="320" height="200" fill="url(#wa)"/>
 <circle cx="70" cy="20" r="34" fill="url(#la)"/><circle cx="160" cy="14" r="38" fill="url(#la)"/><circle cx="250" cy="20" r="34" fill="url(#la)"/>
-<path d="M70 52 H250 L262 100 H58 Z" fill="#0d1a3f" opacity=".9"/>
+<path d="M70 52 H250 L262 100 H58 Z" fill="#15161a" opacity=".9"/>
 <path d="M0 40 L70 52 L58 118 L0 150 Z" fill="url(#ga)"/><path d="M320 40 L250 52 L262 118 L320 150 Z" fill="url(#ga)" transform="translate(0 0)"/>
-<path d="M0 150 L58 118 H262 L320 150 V200 H0 Z" fill="#101e49"/>
+<path d="M0 150 L58 118 H262 L320 150 V200 H0 Z" fill="#1b1c20"/>
 <path d="M40 200 L84 112 H236 L280 200 Z" fill="url(#fa)"/>
 <g stroke="#fff" stroke-opacity=".9" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M40 200 L84 112 H236 L280 200 Z"/><path d="M62 156 H258"/><path d="M160 112 V134"/><path d="M160 134 H160"/><path d="M52 176 H268" stroke-opacity=".0"/></g>
 <g stroke="#fff" stroke-opacity=".9" stroke-width="1.6"><path d="M160 134 V156"/><path d="M72 134 H248" stroke-opacity="0"/></g>
-<path d="M62 134 H258 V146 H62 Z" fill="#0b1636" fill-opacity=".55"/><path d="M62 134 H258" stroke="#fff" stroke-width="2.2"/><path d="M62 134 V162M258 134 V162" stroke="#9fb0d8" stroke-width="2.4"/>
+<path d="M62 134 H258 V146 H62 Z" fill="#101114" fill-opacity=".55"/><path d="M62 134 H258" stroke="#fff" stroke-width="2.2"/><path d="M62 134 V162M258 134 V162" stroke="#a9acb3" stroke-width="2.4"/>
 <path d="M160 156 V200" stroke="#fff" stroke-opacity=".9" stroke-width="1.6"/>
-<path d="M40 200 L84 112 L58 118 L12 200 Z" fill="#cfe0ff" fill-opacity=".10"/><path d="M280 200 L236 112 L262 118 L308 200 Z" fill="#cfe0ff" fill-opacity=".10"/>
+<path d="M40 200 L84 112 L58 118 L12 200 Z" fill="#d4d6dc" fill-opacity=".10"/><path d="M280 200 L236 112 L262 118 L308 200 Z" fill="#d4d6dc" fill-opacity=".10"/>
 </svg><span class="badge ok"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Open now</span><span class="heart"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></span></div>
       <div class="body"><div class="nm">Sample Padel Club</div><div class="loc">Clifton, Karachi</div>
        <div class="mrow"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-nav"/></svg>1.2 km</span><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>4.6</span></div></div></div>
       <div class="card"><div class="photo"><svg class="scene" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-<linearGradient id="wb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1330"/><stop offset="1" stop-color="#1a2d63"/></linearGradient>
-<linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4aa8"/><stop offset="1" stop-color="#0f2566"/></linearGradient>
+<linearGradient id="wb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101114"/><stop offset="1" stop-color="#25262b"/></linearGradient>
+<linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a78"/><stop offset="1" stop-color="#0f2d5e"/></linearGradient>
 <radialGradient id="lb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
-<linearGradient id="gb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".28"/><stop offset="1" stop-color="#cfe0ff" stop-opacity=".06"/></linearGradient></defs>
+<linearGradient id="gb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4d6dc" stop-opacity=".28"/><stop offset="1" stop-color="#d4d6dc" stop-opacity=".06"/></linearGradient></defs>
 <rect width="320" height="200" fill="url(#wb)"/>
 <circle cx="70" cy="20" r="34" fill="url(#lb)"/><circle cx="160" cy="14" r="38" fill="url(#lb)"/><circle cx="250" cy="20" r="34" fill="url(#lb)"/>
-<path d="M70 52 H250 L262 100 H58 Z" fill="#0d1a3f" opacity=".9"/>
+<path d="M70 52 H250 L262 100 H58 Z" fill="#15161a" opacity=".9"/>
 <path d="M0 40 L70 52 L58 118 L0 150 Z" fill="url(#gb)"/><path d="M320 40 L250 52 L262 118 L320 150 Z" fill="url(#gb)" transform="translate(0 0)"/>
-<path d="M0 150 L58 118 H262 L320 150 V200 H0 Z" fill="#101e49"/>
+<path d="M0 150 L58 118 H262 L320 150 V200 H0 Z" fill="#1b1c20"/>
 <path d="M40 200 L84 112 H236 L280 200 Z" fill="url(#fb)"/>
 <g stroke="#fff" stroke-opacity=".9" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M40 200 L84 112 H236 L280 200 Z"/><path d="M62 156 H258"/><path d="M160 112 V134"/><path d="M160 134 H160"/><path d="M52 176 H268" stroke-opacity=".0"/></g>
 <g stroke="#fff" stroke-opacity=".9" stroke-width="1.6"><path d="M160 134 V156"/><path d="M72 134 H248" stroke-opacity="0"/></g>
-<path d="M62 134 H258 V146 H62 Z" fill="#0b1636" fill-opacity=".55"/><path d="M62 134 H258" stroke="#fff" stroke-width="2.2"/><path d="M62 134 V162M258 134 V162" stroke="#9fb0d8" stroke-width="2.4"/>
+<path d="M62 134 H258 V146 H62 Z" fill="#101114" fill-opacity=".55"/><path d="M62 134 H258" stroke="#fff" stroke-width="2.2"/><path d="M62 134 V162M258 134 V162" stroke="#a9acb3" stroke-width="2.4"/>
 <path d="M160 156 V200" stroke="#fff" stroke-opacity=".9" stroke-width="1.6"/>
-<path d="M40 200 L84 112 L58 118 L12 200 Z" fill="#cfe0ff" fill-opacity=".10"/><path d="M280 200 L236 112 L262 118 L308 200 Z" fill="#cfe0ff" fill-opacity=".10"/>
+<path d="M40 200 L84 112 L58 118 L12 200 Z" fill="#d4d6dc" fill-opacity=".10"/><path d="M280 200 L236 112 L262 118 L308 200 Z" fill="#d4d6dc" fill-opacity=".10"/>
 </svg><span class="heart"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></span></div>
       <div class="body"><div class="nm">Example Court</div><div class="loc">DHA Phase 6, Karachi</div>
        <div class="mrow"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-nav"/></svg>3.4 km</span><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>4.4</span></div></div></div>
@@ -468,7 +468,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 <footer>
  <div class="container">
   <div class="f-grid">
-   <div><a class="brand" href="#top" aria-label="Padel PK, back to top"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 -931.25 5578.05 1117.5"  role="img" aria-label="PadelPK logo"><g transform="translate(0,-931.25) scale(7.45) translate(-9,-32)"><mask id="knf" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"></rect><circle cx="158" cy="70" r="42" fill="#000"></circle></mask><path d="M22,168 C22,80 80,30 134,58" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" mask="url(#knf)"></path><circle cx="158" cy="70" r="34" fill="#C8F169"></circle></g><g transform="translate(1706.05,0)"><path fill="#FFFFFF" d="M66 0V-745H352Q429 -745 488.5 -718Q548 -691 582 -638Q616 -585 616 -507Q616 -431 581.5 -378Q547 -325 487.5 -297.5Q428 -270 352 -270H221V0ZM221 -405H353Q386 -405 410 -418Q434 -431 447.5 -454Q461 -477 461 -507Q461 -538 447.5 -561Q434 -584 410 -597Q386 -610 353 -610H221ZM808 12Q749 12 706 -7Q663 -26 640 -61.5Q617 -97 617 -146Q617 -192 638 -227.5Q659 -263 702.5 -287Q746 -311 811 -321L962 -345V-360Q962 -391 937.5 -412Q913 -433 871 -433Q831 -433 800.5 -411Q770 -389 756 -353L636 -410Q652 -456 687 -489Q722 -522 771 -540Q820 -558 878 -558Q947 -558 1000 -533Q1053 -508 1082.5 -463.5Q1112 -419 1112 -360V0H972V-52Q963 -42 953 -35Q924 -11 888 0.5Q852 12 808 12ZM962 -235 838 -213Q806 -207 789 -192.5Q772 -178 772 -151Q772 -126 791 -112Q810 -98 838 -98Q875 -98 903 -114Q931 -130 946.5 -157.5Q962 -185 962 -218ZM1444 12Q1364 12 1301 -26Q1238 -64 1201.5 -129Q1165 -194 1165 -273Q1165 -353 1202 -417.5Q1239 -482 1302 -520Q1365 -558 1443 -558Q1503 -558 1550 -536Q1579 -521 1600 -500V-757H1750V0H1610V-52Q1585 -24 1548 -9Q1500 12 1444 12ZM1462 -123Q1503 -123 1534 -142Q1565 -161 1582.5 -195Q1600 -229 1600 -273Q1600 -317 1582.5 -351Q1565 -385 1534 -404Q1503 -423 1462 -423Q1421 -423 1388.5 -403.5Q1356 -384 1338 -350.5Q1320 -317 1320 -273Q1320 -229 1338 -195Q1356 -161 1388.5 -142Q1421 -123 1462 -123ZM2088 12Q2001 12 1937 -26.5Q1873 -65 1838 -130Q1803 -195 1803 -274Q1803 -356 1839.5 -420Q1876 -484 1938 -521Q2000 -558 2078 -558Q2143 -558 2193 -537.5Q2243 -517 2277.5 -480Q2312 -443 2330 -394.5Q2348 -346 2348 -289Q2348 -273 2346.5 -257.5Q2345 -242 2341 -231H1959Q1961 -210 1969 -192Q1984 -157 2015 -137.5Q2046 -118 2090 -118Q2130 -118 2158.5 -134Q2187 -150 2203 -178L2323 -121Q2307 -81 2272.5 -51Q2238 -21 2191 -4.5Q2144 12 2088 12ZM1962 -341H2189Q2188 -354 2184 -366Q2173 -399 2145.5 -418.5Q2118 -438 2078 -438Q2039 -438 2011 -419Q1983 -400 1969 -363Q1965 -353 1962 -341ZM2401 0V-757H2551V0Z"></path><path fill="#C8F169" d="M2637 0V-745H2923Q3000 -745 3059.5 -718Q3119 -691 3153 -638Q3187 -585 3187 -507Q3187 -431 3152.5 -378Q3118 -325 3058.5 -297.5Q2999 -270 2923 -270H2792V0ZM2792 -405H2924Q2957 -405 2981 -418Q3005 -431 3018.5 -454Q3032 -477 3032 -507Q3032 -538 3018.5 -561Q3005 -584 2981 -597Q2957 -610 2924 -610H2792ZM3251 0V-745H3406V-439L3661 -745H3855L3603 -441L3861 0H3680L3498 -315L3406 -204V0Z"></path></g></svg></a><p>Every padel court in Pakistan, in one free app.</p></div>
+   <div><a class="brand" href="#top" aria-label="Padel PK, back to top"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 -931.25 5578.05 1117.5"  role="img" aria-label="PadelPK logo"><g transform="translate(0,-931.25) scale(7.45) translate(-9,-32)"><mask id="knf" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"></rect><circle cx="158" cy="70" r="42" fill="#000"></circle></mask><path d="M22,168 C22,80 80,30 134,58" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" mask="url(#knf)"></path><circle cx="158" cy="70" r="34" fill="#d6ff4f"></circle></g><g transform="translate(1706.05,0)"><path fill="#FFFFFF" d="M66 0V-745H352Q429 -745 488.5 -718Q548 -691 582 -638Q616 -585 616 -507Q616 -431 581.5 -378Q547 -325 487.5 -297.5Q428 -270 352 -270H221V0ZM221 -405H353Q386 -405 410 -418Q434 -431 447.5 -454Q461 -477 461 -507Q461 -538 447.5 -561Q434 -584 410 -597Q386 -610 353 -610H221ZM808 12Q749 12 706 -7Q663 -26 640 -61.5Q617 -97 617 -146Q617 -192 638 -227.5Q659 -263 702.5 -287Q746 -311 811 -321L962 -345V-360Q962 -391 937.5 -412Q913 -433 871 -433Q831 -433 800.5 -411Q770 -389 756 -353L636 -410Q652 -456 687 -489Q722 -522 771 -540Q820 -558 878 -558Q947 -558 1000 -533Q1053 -508 1082.5 -463.5Q1112 -419 1112 -360V0H972V-52Q963 -42 953 -35Q924 -11 888 0.5Q852 12 808 12ZM962 -235 838 -213Q806 -207 789 -192.5Q772 -178 772 -151Q772 -126 791 -112Q810 -98 838 -98Q875 -98 903 -114Q931 -130 946.5 -157.5Q962 -185 962 -218ZM1444 12Q1364 12 1301 -26Q1238 -64 1201.5 -129Q1165 -194 1165 -273Q1165 -353 1202 -417.5Q1239 -482 1302 -520Q1365 -558 1443 -558Q1503 -558 1550 -536Q1579 -521 1600 -500V-757H1750V0H1610V-52Q1585 -24 1548 -9Q1500 12 1444 12ZM1462 -123Q1503 -123 1534 -142Q1565 -161 1582.5 -195Q1600 -229 1600 -273Q1600 -317 1582.5 -351Q1565 -385 1534 -404Q1503 -423 1462 -423Q1421 -423 1388.5 -403.5Q1356 -384 1338 -350.5Q1320 -317 1320 -273Q1320 -229 1338 -195Q1356 -161 1388.5 -142Q1421 -123 1462 -123ZM2088 12Q2001 12 1937 -26.5Q1873 -65 1838 -130Q1803 -195 1803 -274Q1803 -356 1839.5 -420Q1876 -484 1938 -521Q2000 -558 2078 -558Q2143 -558 2193 -537.5Q2243 -517 2277.5 -480Q2312 -443 2330 -394.5Q2348 -346 2348 -289Q2348 -273 2346.5 -257.5Q2345 -242 2341 -231H1959Q1961 -210 1969 -192Q1984 -157 2015 -137.5Q2046 -118 2090 -118Q2130 -118 2158.5 -134Q2187 -150 2203 -178L2323 -121Q2307 -81 2272.5 -51Q2238 -21 2191 -4.5Q2144 12 2088 12ZM1962 -341H2189Q2188 -354 2184 -366Q2173 -399 2145.5 -418.5Q2118 -438 2078 -438Q2039 -438 2011 -419Q1983 -400 1969 -363Q1965 -353 1962 -341ZM2401 0V-757H2551V0Z"></path><path fill="#d6ff4f" d="M2637 0V-745H2923Q3000 -745 3059.5 -718Q3119 -691 3153 -638Q3187 -585 3187 -507Q3187 -431 3152.5 -378Q3118 -325 3058.5 -297.5Q2999 -270 2923 -270H2792V0ZM2792 -405H2924Q2957 -405 2981 -418Q3005 -431 3018.5 -454Q3032 -477 3032 -507Q3032 -538 3018.5 -561Q3005 -584 2981 -597Q2957 -610 2924 -610H2792ZM3251 0V-745H3406V-439L3661 -745H3855L3603 -441L3861 0H3680L3498 -315L3406 -204V0Z"></path></g></svg></a><p>Every padel court in Pakistan, in one free app.</p></div>
    <div><h4>Padel PK</h4><ul><li><a href="#how">How it works</a></li><li><a href="#players">For players</a></li><li><a href="#clubs">For courts</a></li><li><a href="#faq">FAQ</a></li></ul></div>
    <div><h4>Contact</h4><ul><li><a href="mailto:support@padelpk.com">support@padelpk.com</a></li><li><a href="https://www.instagram.com/the.padelpk/" rel="noopener">@the.padelpk on Instagram</a></li><li><a href="https://padelpk.com/privacy.html">Privacy policy</a></li><li><a href="https://padelpk.com/terms.html">Terms of use</a></li></ul></div>
   </div>
