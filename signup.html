@@ -140,6 +140,7 @@
       <div class="field" id="f-business">
         <label for="business_name"><span id="business-label">Business or club name</span> <span class="opt" id="business-opt">(optional)</span></label>
         <input id="business_name" type="text" maxlength="120">
+        <div class="err">Please enter this.</div>
       </div>
     </div>
 
@@ -172,9 +173,9 @@
     </div>
 
     <div class="field" id="f-email">
-      <label for="email">Email <span class="opt">(optional)</span></label>
+      <label for="email">Email</label>
       <input id="email" type="email" autocomplete="email" maxlength="150">
-      <div class="err">That email does not look right.</div>
+      <div class="err">Please enter a valid email address.</div>
     </div>
 
     <div class="sec">Online</div>
@@ -377,9 +378,9 @@
     <div class="sec">Anything else</div>
 
     <div class="field">
-      <label for="details">Notes for the Padel PK team <span class="opt">(optional)</span></label>
+      <label for="details">Message for the Padel PK team <span class="opt">(optional)</span></label>
       <textarea id="details" maxlength="1000"></textarea>
-      <div class="hint">Only we see this.</div>
+      <div class="hint">Private. The Padel PK team reads this, and it is not shown on your listing.</div>
     </div>
 
     <div class="field" id="f-consent">
@@ -542,12 +543,14 @@
     var ok = true;
     ok = setBad("f-role", !roleEl.value) && ok;
     ok = setBad("f-name", val("full_name").length < 2) && ok;
+    var bl = labels[roleEl.value];
+    ok = setBad("f-business", !!bl && bl.optional === "" && val("business_name").length < 2) && ok;
     var y = val("years_experience");
     ok = setBad("f-years", y !== "" && (isNaN(Number(y)) || Number(y) < 0 || Number(y) > 80)) && ok;
     ok = setBad("f-phone", !phoneOk(val("phone"))) && ok;
     ok = setBad("f-whatsapp", val("whatsapp") !== "" && !phoneOk(val("whatsapp"))) && ok;
     var em = val("email");
-    ok = setBad("f-email", em !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) && ok;
+    ok = setBad("f-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) && ok;
     ok = setBad("f-city", val("city").length < 2) && ok;
     var ml = val("maps_link");
     ok = setBad("f-maps", ml !== "" && !/^https?:\/\//i.test(ml)) && ok;
@@ -601,7 +604,7 @@
       about: orNull("about"),
       phone: val("phone"),
       whatsapp: orNull("whatsapp"),
-      email: orNull("email"),
+      email: val("email"),
       website: orNull("website"),
       instagram: orNull("instagram"),
       facebook: orNull("facebook"),
