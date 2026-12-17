@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Padel PK</title>
+<meta name="description" content="Court owners, coaches, builders and gear suppliers: join Padel PK early.">
+<meta name="theme-color" content="#15161a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="PlusJakartaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Plus Jakarta Sans";src:url(PlusJakartaSans-Variable.woff2) format("woff2");font-weight:200 800;font-display:swap}
+  /* Theme tokens, taken from the main site */
+  :root {
+    --bg: #15161a;
+    --card: #1e1f23;
+    --line: #33343a;
+    --text: #F2F4F5;
+    --muted: #A3A9AE;
+    --lime: #d6ff4f;
+    --lime-ink: #15161a;
+    --error: #FF8A7A;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 32px 16px 56px;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.01em; margin-bottom: 28px; }
+  .brand span { color: var(--lime); }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .sec { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); margin: 30px 0 16px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .sec:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+  .field { margin-bottom: 18px; }
+  .row2 { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
+  @media (min-width: 540px) { .row2 { grid-template-columns: 1fr 1fr; } }
+  label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .opt { color: var(--muted); font-weight: 400; }
+  input[type=text], input[type=tel], input[type=email], input[type=number], input[type=url], select, textarea {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 14px;
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+  }
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1.5l6 6 6-6' fill='none' stroke='%23A3A9AE' stroke-width='2' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 42px;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(214, 255, 79, 0.2); }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .err { color: var(--error); font-size: 13px; margin-top: 6px; display: none; }
+  .field.bad .err { display: block; }
+  .field.bad input, .field.bad select, .field.bad textarea { border-color: var(--error); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { display: flex; align-items: center; gap: 8px; font-weight: 500; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; margin: 0; cursor: pointer; background: var(--bg); }
+  .chips input { width: auto; margin: 0; accent-color: var(--lime); }
+  .same { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .same input { width: auto; margin: 0; accent-color: var(--lime); }
+  .pick { display: inline-block; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; font-weight: 600; font-size: 14px; cursor: pointer; margin: 0; }
+  .pick:hover { border-color: var(--lime); }
+  .pick input { display: none; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .thumb { position: relative; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb button { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; padding: 0; border-radius: 50%; background: rgba(0,0,0,0.7); color: #fff; font-size: 14px; line-height: 1; font-weight: 700; }
+  .consent { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; font-size: 14px; }
+  .consent input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--lime); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  button { font: inherit; border: 0; cursor: pointer; }
+  button.main {
+    width: 100%;
+    background: var(--lime);
+    color: var(--lime-ink);
+    border-radius: 999px;
+    padding: 15px 20px;
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  button:disabled { opacity: 0.6; cursor: default; }
+  .status { margin-top: 14px; font-size: 14px; display: none; }
+  .status.show { display: block; }
+  .status.error { color: var(--error); }
+  .done { display: none; text-align: center; padding: 18px 4px; }
+  .done h2 { margin: 0 0 8px; font-size: 24px; }
+  .done p { color: var(--muted); margin: 0 0 18px; }
+  .done .dot { width: 56px; height: 56px; border-radius: 50%; background: var(--lime); color: var(--lime-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; margin-bottom: 14px; }
+  .fine { color: var(--muted); font-size: 12.5px; margin-top: 16px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><a href="/" style="color:inherit;text-decoration:none">Padel <span>PK</span></a></div>
+  <h1>Be part of padel in Pakistan</h1>
+  <p class="lead">Court owners, coaches, builders and gear suppliers: tell us who you are and we will get in touch to add you to Padel PK.</p>
+
+  <form id="form" novalidate>
+
+    <div class="sec">About you</div>
+
+    <div class="field" id="f-role">
+      <label for="role">I am a</label>
+      <select id="role" name="role" required>
+        <option value="" selected disabled>Select your role</option>
+        <option value="court_owner">Court owner</option>
+        <option value="coach">Coach</option>
+        <option value="builder">Court builder / contractor</option>
+        <option value="gear_supplier">Gear / equipment supplier</option>
+      </select>
+      <div class="err">Please choose your role.</div>
+    </div>
+
+    <div class="row2">
+      <div class="field" id="f-name">
+        <label for="full_name">Your name</label>
+        <input id="full_name" type="text" autocomplete="name" maxlength="100">
+        <div class="err">Please enter your name.</div>
+      </div>
+      <div class="field" id="f-business">
+        <label for="business_name"><span id="business-label">Business or club name</span> <span class="opt" id="business-opt">(optional)</span></label>
+        <input id="business_name" type="text" maxlength="120">
+      </div>
+    </div>
+
+    <div class="field" id="f-years">
+      <label for="years_experience"><span id="years-label">Years of experience</span> <span class="opt">(optional)</span></label>
+      <input id="years_experience" type="number" inputmode="numeric" min="0" max="80">
+      <div class="err">Please enter a number from 0 to 80.</div>
+    </div>
+
+    <div class="field">
+      <label for="about">A short introduction <span class="opt">(optional)</span></label>
+      <textarea id="about" maxlength="800" placeholder="Tell players about yourself in a few lines"></textarea>
+      <div class="hint">This may be shown on your public listing.</div>
+    </div>
+
+    <div class="sec">Contact</div>
+
+    <div class="row2">
+      <div class="field" id="f-phone">
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="03XX XXXXXXX">
+        <div class="err">Please enter a valid phone number.</div>
+      </div>
+      <div class="field" id="f-whatsapp">
+        <label for="whatsapp">WhatsApp number <span class="opt">(optional)</span></label>
+        <input id="whatsapp" type="tel" inputmode="tel" maxlength="25" placeholder="03XX XXXXXXX">
+        <label class="same"><input type="checkbox" id="same-wa"> Same as phone number</label>
+        <div class="err">Please enter a valid WhatsApp number.</div>
+      </div>
+    </div>
+
+    <div class="field" id="f-email">
+      <label for="email">Email <span class="opt">(optional)</span></label>
+      <input id="email" type="email" autocomplete="email" maxlength="150">
+      <div class="err">That email does not look right.</div>
+    </div>
+
+    <div class="sec">Online</div>
+
+    <div class="field">
+      <label for="website">Website <span class="opt">(optional)</span></label>
+      <input id="website" type="text" maxlength="250" placeholder="www.yourwebsite.com">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="instagram">Instagram <span class="opt">(optional)</span></label>
+        <input id="instagram" type="text" maxlength="250" placeholder="@yourpage or link">
+      </div>
+      <div class="field">
+        <label for="facebook">Facebook <span class="opt">(optional)</span></label>
+        <input id="facebook" type="text" maxlength="250" placeholder="Page name or link">
+      </div>
+      <div class="field">
+        <label for="tiktok">TikTok <span class="opt">(optional)</span></label>
+        <input id="tiktok" type="text" maxlength="250" placeholder="@yourpage or link">
+      </div>
+      <div class="field">
+        <label for="youtube">YouTube <span class="opt">(optional)</span></label>
+        <input id="youtube" type="text" maxlength="250" placeholder="Channel link">
+      </div>
+    </div>
+
+    <div class="sec">Location</div>
+
+    <div class="row2">
+      <div class="field" id="f-city">
+        <label for="city">City</label>
+        <input id="city" type="text" autocomplete="address-level2" maxlength="60" placeholder="Karachi">
+        <div class="err">Please enter your city.</div>
+      </div>
+      <div class="field">
+        <label for="area">Area <span class="opt">(optional)</span></label>
+        <input id="area" type="text" maxlength="80" placeholder="PECHS, Gulistan-e-Johar...">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="address"><span id="address-label">Full address</span> <span class="opt">(optional)</span></label>
+      <input id="address" type="text" autocomplete="street-address" maxlength="250">
+    </div>
+
+    <div class="field" id="f-maps">
+      <label for="maps_link">Google Maps link <span class="opt">(optional)</span></label>
+      <input id="maps_link" type="text" inputmode="url" maxlength="500" placeholder="Paste the link from the Maps app">
+      <div class="hint">Open your place in Google Maps, tap Share, and paste the link here.</div>
+      <div class="err">Please paste the full link, starting with https://</div>
+    </div>
+
+    <div class="field" data-roles="coach builder gear_supplier">
+      <label for="service_area">Cities you serve <span class="opt">(optional)</span></label>
+      <input id="service_area" type="text" maxlength="250" placeholder="Karachi, Lahore, all Pakistan...">
+    </div>
+
+    <!-- Court owner -->
+    <div data-roles="court_owner" hidden>
+      <div class="sec">Your courts</div>
+      <div class="row2">
+        <div class="field">
+          <label for="courts_count">Number of courts <span class="opt">(optional)</span></label>
+          <input id="courts_count" data-detail="courts_count" type="number" inputmode="numeric" min="1" max="100">
+        </div>
+        <div class="field">
+          <label for="setting">Indoor or outdoor <span class="opt">(optional)</span></label>
+          <select id="setting" data-detail="setting">
+            <option value="">Select</option>
+            <option>Indoor</option>
+            <option>Outdoor</option>
+            <option>Both</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="opening_hours">Opening hours <span class="opt">(optional)</span></label>
+          <input id="opening_hours" data-detail="opening_hours" type="text" maxlength="120" placeholder="Daily, 6 am to 2 am">
+        </div>
+        <div class="field">
+          <label for="price_range">Price per hour, in PKR <span class="opt">(optional)</span></label>
+          <input id="price_range" data-detail="price_range" type="text" maxlength="80" placeholder="e.g. 6,000 to 9,000">
+        </div>
+      </div>
+      <div class="field">
+        <label>Facilities <span class="opt">(optional)</span></label>
+        <div class="chips">
+          <label><input type="checkbox" data-detail="facilities" value="Parking"> Parking</label>
+          <label><input type="checkbox" data-detail="facilities" value="Changing rooms"> Changing rooms</label>
+          <label><input type="checkbox" data-detail="facilities" value="Showers"> Showers</label>
+          <label><input type="checkbox" data-detail="facilities" value="Racket rental"> Racket rental</label>
+          <label><input type="checkbox" data-detail="facilities" value="Cafe"> Cafe</label>
+          <label><input type="checkbox" data-detail="facilities" value="Floodlights"> Floodlights</label>
+          <label><input type="checkbox" data-detail="facilities" value="Coaching available"> Coaching available</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coach -->
+    <div data-roles="coach" hidden>
+      <div class="sec">Your coaching</div>
+      <div class="field">
+        <label>Levels you coach <span class="opt">(optional)</span></label>
+        <div class="chips">
+          <label><input type="checkbox" data-detail="levels" value="Kids"> Kids</label>
+          <label><input type="checkbox" data-detail="levels" value="Beginners"> Beginners</label>
+          <label><input type="checkbox" data-detail="levels" value="Intermediate"> Intermediate</label>
+          <label><input type="checkbox" data-detail="levels" value="Advanced"> Advanced</label>
+          <label><input type="checkbox" data-detail="levels" value="Professional"> Professional</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="coaches_at">Courts or clubs you coach at <span class="opt">(optional)</span></label>
+        <input id="coaches_at" data-detail="coaches_at" type="text" maxlength="250">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="rate">Rate per session, in PKR <span class="opt">(optional)</span></label>
+          <input id="rate" data-detail="rate" type="text" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="languages">Languages <span class="opt">(optional)</span></label>
+          <input id="languages" data-detail="languages" type="text" maxlength="120" placeholder="Urdu, English...">
+        </div>
+      </div>
+      <div class="field">
+        <label for="certifications">Certifications or playing background <span class="opt">(optional)</span></label>
+        <input id="certifications" data-detail="certifications" type="text" maxlength="250">
+      </div>
+    </div>
+
+    <!-- Builder -->
+    <div data-roles="builder" hidden>
+      <div class="sec">Your work</div>
+      <div class="field">
+        <label>Services <span class="opt">(optional)</span></label>
+        <div class="chips">
+          <label><input type="checkbox" data-detail="services" value="New court construction"> New court construction</label>
+          <label><input type="checkbox" data-detail="services" value="Turf and surface"> Turf and surface</label>
+          <label><input type="checkbox" data-detail="services" value="Lighting"> Lighting</label>
+          <label><input type="checkbox" data-detail="services" value="Fencing and glass walls"> Fencing and glass walls</label>
+          <label><input type="checkbox" data-detail="services" value="Repair and renovation"> Repair and renovation</label>
+          <label><input type="checkbox" data-detail="services" value="Consultation"> Consultation</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="courts_built">Courts built so far <span class="opt">(optional)</span></label>
+        <input id="courts_built" data-detail="courts_built" type="number" inputmode="numeric" min="0" max="1000">
+      </div>
+    </div>
+
+    <!-- Gear supplier -->
+    <div data-roles="gear_supplier" hidden>
+      <div class="sec">Your products</div>
+      <div class="field">
+        <label>What you supply <span class="opt">(optional)</span></label>
+        <div class="chips">
+          <label><input type="checkbox" data-detail="categories" value="Rackets"> Rackets</label>
+          <label><input type="checkbox" data-detail="categories" value="Balls"> Balls</label>
+          <label><input type="checkbox" data-detail="categories" value="Shoes"> Shoes</label>
+          <label><input type="checkbox" data-detail="categories" value="Apparel"> Apparel</label>
+          <label><input type="checkbox" data-detail="categories" value="Bags"> Bags</label>
+          <label><input type="checkbox" data-detail="categories" value="Accessories"> Accessories</label>
+          <label><input type="checkbox" data-detail="categories" value="Court equipment"> Court equipment</label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="brands">Brands you carry <span class="opt">(optional)</span></label>
+          <input id="brands" data-detail="brands" type="text" maxlength="250">
+        </div>
+        <div class="field">
+          <label for="delivery">Delivery <span class="opt">(optional)</span></label>
+          <select id="delivery" data-detail="delivery">
+            <option value="">Select</option>
+            <option>Nationwide</option>
+            <option>My city only</option>
+            <option>Pickup only</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">Photos</div>
+
+    <div class="field" id="f-logo">
+      <label>Logo or profile photo <span class="opt">(optional)</span></label>
+      <label class="pick" for="logo-input">Choose a photo<input id="logo-input" type="file" accept="image/*"></label>
+      <div class="thumbs" id="logo-thumbs"></div>
+    </div>
+
+    <div class="field" id="f-photos">
+      <label>More photos, up to 5 <span class="opt">(optional)</span></label>
+      <label class="pick" for="photos-input">Add photos<input id="photos-input" type="file" accept="image/*" multiple></label>
+      <div class="hint" id="photos-hint">Courts, your team, your products or your past work.</div>
+      <div class="thumbs" id="photo-thumbs"></div>
+      <div class="err" id="photo-err">One of those photos could not be read. Please choose a JPG or PNG.</div>
+    </div>
+
+    <div class="sec">Anything else</div>
+
+    <div class="field">
+      <label for="details">Notes for the Padel PK team <span class="opt">(optional)</span></label>
+      <textarea id="details" maxlength="1000"></textarea>
+      <div class="hint">Only we see this.</div>
+    </div>
+
+    <div class="field" id="f-consent">
+      <label class="consent"><input type="checkbox" id="consent"> <span>I agree that Padel PK may contact me, and may show these details on my listing once I have confirmed them.</span></label>
+      <div class="err">Please tick this box to continue.</div>
+    </div>
+
+    <!-- spam trap: real people never see or fill this -->
+    <div class="hp" aria-hidden="true">
+      <label for="company_site">Leave this empty</label>
+      <input id="company_site" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button type="submit" id="submit" class="main">Send</button>
+    <div class="status" id="status" role="status"></div>
+    <p class="fine">We only use your details for Padel PK.</p>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <div class="dot">&#10003;</div>
+    <h2>Thank you</h2>
+    <p>We have received your details and will reach out soon.</p>
+    <button type="button" id="again" class="main">Add another</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var SUPABASE_URL = "https://cafdjjqmmarjuxszfnvm.supabase.co";
+  // Publishable key: safe to be public. The table and storage bucket only allow inserts.
+  var SUPABASE_KEY = "sb_publishable_oHythHMwcAnbnRrv48xuMg_KwM9rnNu";
+  var BUCKET = "partner-uploads";
+  var MAX_PHOTOS = 5;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("form"), done = $("done"), statusEl = $("status"), submitBtn = $("submit"), roleEl = $("role");
+
+  var labels = {
+    court_owner:   { business: "Court or club name",        optional: "",           years: "Years operating",        address: "Full address of the courts" },
+    coach:         { business: "Academy or coaching name",  optional: "(optional)", years: "Years coaching",         address: "Full address" },
+    builder:       { business: "Company name",              optional: "",           years: "Years building courts",  address: "Office address" },
+    gear_supplier: { business: "Shop or brand name",        optional: "",           years: "Years in business",      address: "Shop address" }
+  };
+
+  function applyRole() {
+    var r = roleEl.value;
+    var l = labels[r] || { business: "Business or club name", optional: "(optional)", years: "Years of experience", address: "Full address" };
+    $("business-label").textContent = l.business;
+    $("business-opt").textContent = l.optional;
+    $("years-label").textContent = l.years;
+    $("address-label").textContent = l.address;
+    var blocks = document.querySelectorAll("[data-roles]");
+    for (var i = 0; i < blocks.length; i++) {
+      blocks[i].hidden = blocks[i].getAttribute("data-roles").split(" ").indexOf(r) === -1;
+    }
+  }
+  roleEl.addEventListener("change", applyRole);
+
+  $("same-wa").addEventListener("change", function () {
+    if (this.checked) { $("whatsapp").value = $("phone").value; }
+  });
+
+  /* ---------- photos ---------- */
+  var logoFile = null;
+  var galleryFiles = [];
+
+  function thumb(file, onRemove) {
+    var d = document.createElement("div");
+    d.className = "thumb";
+    var img = document.createElement("img");
+    img.alt = "";
+    img.src = URL.createObjectURL(file);
+    img.onload = function () { URL.revokeObjectURL(img.src); };
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Remove photo");
+    b.textContent = "\u00d7";
+    b.addEventListener("click", onRemove);
+    d.appendChild(img);
+    d.appendChild(b);
+    return d;
+  }
+  function renderPhotos() {
+    var lt = $("logo-thumbs"), pt = $("photo-thumbs");
+    lt.innerHTML = ""; pt.innerHTML = "";
+    if (logoFile) { lt.appendChild(thumb(logoFile, function () { logoFile = null; renderPhotos(); })); }
+    galleryFiles.forEach(function (f, i) {
+      pt.appendChild(thumb(f, function () { galleryFiles.splice(i, 1); renderPhotos(); }));
+    });
+    $("photos-hint").textContent = galleryFiles.length >= MAX_PHOTOS
+      ? "That is the maximum of " + MAX_PHOTOS + " photos."
+      : "Courts, your team, your products or your past work.";
+  }
+  $("logo-input").addEventListener("change", function () {
+    if (this.files && this.files[0]) { logoFile = this.files[0]; }
+    this.value = "";
+    $("f-photos").classList.remove("bad");
+    renderPhotos();
+  });
+  $("photos-input").addEventListener("change", function () {
+    var files = Array.prototype.slice.call(this.files || []);
+    files.forEach(function (f) { if (galleryFiles.length < MAX_PHOTOS) { galleryFiles.push(f); } });
+    this.value = "";
+    $("f-photos").classList.remove("bad");
+    renderPhotos();
+  });
+
+  // Shrink big phone photos before upload: saves data and storage.
+  function shrink(file) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        var max = 1600;
+        var w = img.naturalWidth, h = img.naturalHeight;
+        var s = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(w * s));
+        c.height = Math.max(1, Math.round(h * s));
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error("blob")); }, "image/jpeg", 0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("decode")); };
+      img.src = url;
+    });
+  }
+
+  function upload(path, blob) {
+    return fetch(SUPABASE_URL + "/storage/v1/object/" + BUCKET + "/" + path, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "image/jpeg",
+        "x-upsert": "false"
+      },
+      body: blob
+    }).then(function (res) { if (!res.ok) { throw new Error("upload " + res.status); } });
+  }
+
+  function newRef() {
+    if (window.crypto && crypto.randomUUID) { return crypto.randomUUID(); }
+    var b = new Uint8Array(16);
+    crypto.getRandomValues(b);
+    b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+    var h = Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+
+  /* ---------- validation ---------- */
+  function setBad(id, bad) { $(id).classList.toggle("bad", bad); return !bad; }
+  function val(id) { return $(id).value.trim(); }
+  function phoneOk(s) { var d = s.replace(/[^0-9]/g, ""); return d.length >= 7 && s.length <= 25; }
+
+  function validate() {
+    var ok = true;
+    ok = setBad("f-role", !roleEl.value) && ok;
+    ok = setBad("f-name", val("full_name").length < 2) && ok;
+    var y = val("years_experience");
+    ok = setBad("f-years", y !== "" && (isNaN(Number(y)) || Number(y) < 0 || Number(y) > 80)) && ok;
+    ok = setBad("f-phone", !phoneOk(val("phone"))) && ok;
+    ok = setBad("f-whatsapp", val("whatsapp") !== "" && !phoneOk(val("whatsapp"))) && ok;
+    var em = val("email");
+    ok = setBad("f-email", em !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) && ok;
+    ok = setBad("f-city", val("city").length < 2) && ok;
+    var ml = val("maps_link");
+    ok = setBad("f-maps", ml !== "" && !/^https?:\/\//i.test(ml)) && ok;
+    ok = setBad("f-consent", !$("consent").checked) && ok;
+    if (!ok) {
+      var first = form.querySelector(".field.bad");
+      if (first && first.scrollIntoView) { first.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    }
+    return ok;
+  }
+
+  function showStatus(msg, isError) {
+    statusEl.textContent = msg;
+    statusEl.className = "status show" + (isError ? " error" : "");
+  }
+
+  function collectDetails() {
+    var out = {};
+    var els = document.querySelectorAll("[data-roles]:not([hidden]) [data-detail]");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], key = el.getAttribute("data-detail");
+      if (el.type === "checkbox") {
+        if (el.checked) { (out[key] = out[key] || []).push(el.value); }
+      } else {
+        var s = el.value.trim();
+        if (s !== "") { out[key] = el.type === "number" ? Number(s) : s; }
+      }
+    }
+    return out;
+  }
+
+  /* ---------- submit ---------- */
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    statusEl.className = "status";
+    $("photo-err").style.display = "none";
+    $("f-photos").classList.remove("bad");
+    if ($("company_site").value) { form.style.display = "none"; done.style.display = "block"; return; } // bot
+    if (!validate()) return;
+
+    var orNull = function (id) { var s = val(id); return s === "" ? null : s; };
+    var ref = newRef();
+    var yearsVal = val("years_experience");
+
+    var payload = {
+      submission_ref: ref,
+      role: roleEl.value,
+      full_name: val("full_name"),
+      business_name: orNull("business_name"),
+      years_experience: yearsVal === "" ? null : Number(yearsVal),
+      about: orNull("about"),
+      phone: val("phone"),
+      whatsapp: orNull("whatsapp"),
+      email: orNull("email"),
+      website: orNull("website"),
+      instagram: orNull("instagram"),
+      facebook: orNull("facebook"),
+      tiktok: orNull("tiktok"),
+      youtube: orNull("youtube"),
+      city: val("city"),
+      area: orNull("area"),
+      address: orNull("address"),
+      maps_link: orNull("maps_link"),
+      service_area: $("service_area").closest("[data-roles]").hidden ? null : orNull("service_area"),
+      role_details: collectDetails(),
+      details: orNull("details"),
+      consent: true,
+      logo_path: null,
+      photo_paths: []
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+
+    var jobs = [];
+    if (logoFile) { jobs.push({ file: logoFile, path: ref + "/logo.jpg", kind: "logo" }); }
+    galleryFiles.forEach(function (f, i) { jobs.push({ file: f, path: ref + "/photo-" + (i + 1) + ".jpg", kind: "photo" }); });
+
+    var chain = Promise.resolve();
+    jobs.forEach(function (job, i) {
+      chain = chain.then(function () {
+        showStatus("Uploading photo " + (i + 1) + " of " + jobs.length + "...", false);
+        return shrink(job.file).then(function (blob) { return upload(job.path, blob); }).then(function () {
+          if (job.kind === "logo") { payload.logo_path = job.path; } else { payload.photo_paths.push(job.path); }
+        });
+      });
+    });
+
+    chain.then(function () {
+      showStatus("Sending your details...", false);
+      return fetch(SUPABASE_URL + "/rest/v1/partner_signups", {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(payload)
+      });
+    }).then(function (res) {
+      if (!res.ok) { throw new Error("status " + res.status); }
+      statusEl.className = "status";
+      form.style.display = "none";
+      done.style.display = "block";
+      window.scrollTo(0, 0);
+    }).catch(function (err) {
+      if (err && err.message === "decode") {
+        $("photo-err").style.display = "block";
+        $("f-photos").classList.add("bad");
+        showStatus("One of your photos could not be read. Please remove it or choose a JPG or PNG.", true);
+      } else {
+        showStatus("Sorry, that did not go through. Please check your connection and try again.", true);
+      }
+    }).then(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send";
+    });
+  });
+
+  $("again").addEventListener("click", function () {
+    form.reset();
+    logoFile = null; galleryFiles = [];
+    renderPhotos();
+    applyRole();
+    var bad = form.querySelectorAll(".bad");
+    for (var i = 0; i < bad.length; i++) { bad[i].classList.remove("bad"); }
+    done.style.display = "none";
+    form.style.display = "block";
+  });
+
+  applyRole();
+})();
+</script>
+</body>
+</html>
